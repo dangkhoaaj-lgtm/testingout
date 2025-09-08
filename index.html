@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Magazine Template</title>
+    <style>
+        /* ======= Design Tokens ======= */
+        :root {
+            --ink: #1f2937;
+            /* body text */
+            --muted: #6b7280;
+            /* secondary text */
+            --paper: #f9fafb;
+            /* page background */
+            --card: #ffffff;
+            /* card blocks */
+            --line: #e5e7eb;
+            /* borders */
+            /* Pastel accents (kid/teen + adult) */
+            --aqua: #76b1c1;
+            /* primary */
+            --teal: #0f3c55;
+            /* dark accent */
+            --coral: #e59f52;
+            /* warm accent */
+            --rose: #b4727c;
+            /* secondary */
+            --mint: #cfe8dc;
+            /* light */
+        }
+
+        /* ======= Page System ======= */
+        body {
+            margin: 0;
+            background: var(--paper);
+            font-family: "Segoe UI", Nunito, system-ui, -apple-system, Roboto, Arial, sans-serif;
+            color: var(--ink);
+        }
+
+        .book {
+            max-width: 900px;
+            margin: 24px auto;
+            padding: 12px;
+        }
+
+        .page {
+            background: var(--card);
+            box-shadow: 0 10px 30px rgba(15, 60, 85, .12);
+            border-radius: 16px;
+            margin: 18px 0;
+            overflow: hidden;
+            position: relative
+        }
+
+        .page-inner {
+            padding: 28px 32px
+        }
+
+        .meta {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        /* Print/A4 sizing */
+        @media print {
+            body {
+                background: #fff
+            }
+
+            .book {
+                max-width: initial;
+                margin: 0;
+                padding: 0
+            }
+
+            .page {
+                box-shadow: none;
+                border-radius: 0;
+                break-after: page
+            }
+        }
+
+        /* ======= Header & Footer ======= */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px
+        }
+
+        .chip {
+            background: linear-gradient(135deg, var(--aqua), #d8ecf2);
+            color: var(--teal);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08)
+        }
+
+        .kicker {
+            color: var(--rose);
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            font-size: 12px
+        }
+
+        .title {
+            margin: 6px 0 0;
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--teal)
+        }
+
+        .sub {
+            margin: 4px 0 0;
+            color: var(--muted)
+        }
+
+        .rule {
+            height: 2px;
+            background: linear-gradient(90deg, var(--aqua), transparent);
+            margin: 14px 0 20px;
+            border-radius: 2px
+        }
+
+        /* ======= Cover ======= */
+        .cover-hero {
+            position: relative;
+            aspect-ratio: 16/9;
+            border-radius: 14px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #d7f3ff, #fff1e6)
+        }
+
+        .cover-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: saturate(.98)
+        }
+
+        .cover-ribbon {
+            position: absolute;
+            left: 0;
+            top: 14px;
+            background: var(--rose);
+            color: #fff;
+            font-weight: 800;
+            padding: 8px 14px;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .12)
+        }
+
+        .cover-strip {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 14px 18px;
+            background: linear-gradient(0deg, rgba(15, 60, 85, .80), rgba(15, 60, 85, .00));
+            color: #fff
+        }
+
+        .cover-strip h1 {
+            margin: 0;
+            font-size: 34px;
+            letter-spacing: .3px
+        }
+
+        .cover-strip p {
+            margin: 6px 0 0;
+            font-weight: 600;
+            opacity: .95
+        }
+
+        /* ======= Grid/Columns ======= */
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 22px
+        }
+
+        .cols {
+            column-count: 2;
+            column-gap: 28px
+        }
+
+        .cols p {
+            break-inside: avoid
+        }
+
+        /* ======= Sidebar / Callouts ======= */
+        .sidebar {
+            background: linear-gradient(180deg, #f7fbfd, #fff);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 4px 16px rgba(31, 57, 88, .06)
+        }
+
+        .sidebar h4 {
+            margin: 2px 0 10px;
+            color: var(--teal)
+        }
+
+        .callout {
+            border-left: 5px solid var(--coral);
+            background: #fff7f0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin: 14px 0
+        }
+
+        /* ======= Table ======= */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            text-align: left
+        }
+
+        thead th {
+            background: linear-gradient(135deg, #eaf6f9, #f7fbfd);
+            color: #0f3c55;
+            font-weight: 700
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafafa
+        }
+
+        /* ======= Small Chart (SVG Donut) ======= */
+        .chart {
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .chart svg {
+            width: 120px;
+            height: 120px
+        }
+
+        .legend {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .legend .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+            vertical-align: baseline
+        }
+
+        /* ======= Figure ======= */
+        figure {
+            margin: 0
+        }
+
+        figcaption {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        /* ======= Utilities ======= */
+        .tag {
+            display: inline-block;
+            background: #eaf6f9;
+            border: 1px solid var(--aqua);
+            color: var(--teal);
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 11px
+        }
+
+        .mb-0 {
+            margin-bottom: 0
+        }
+
+        .mt-0 {
+            margin-top: 0
+        }
+
+        .mt-2 {
+            margin-top: 8px
+        }
+
+        .mt-3 {
+            margin-top: 12px
+        }
+
+        .mt-4 {
+            margin-top: 16px
+        }
+    </style>
+</head>
+
+<body spellcheck="false">
+    <div class="book"><!-- ===== Cover Page ===== -->
+        <section class="page cover">
+            <div class="page-inner" style="padding:0;">
+                <div class="cover-hero"><!-- Replace with your image -->&nbsp;<img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1920&auto=format&fit=crop" alt="Cover image placeholder" style="margin: 0 auto 0 0; display: block; ">
+                    <div class="cover-ribbon">SCIENCE</div>
+                    <div class="cover-strip">
+                        <h1>Bioluminescence &amp; Solar Science</h1>
+                        <p>Inside: experiments &bull; field notes &bull; charts &bull; activities</p>
+                    </div>
+                </div>
+            </div>
+        </section><!-- ===== Contents Page ===== -->
+        <section class="page">
+            <div class="page-inner">
+                <div class="header"><span class="chip">Contents</span>
+                    <div class="meta">Issue 01 &middot; September</div>
+                </div>
+                <div class="rule"><br></div>
+                <div class="grid">
+                    <div>
+                        <ol style="margin:0;padding-left:18px;line-height:1.8;">
+                            <li><strong>Opening Feature:</strong> The Glow Within .................................. <em>3</em></li>
+                            <li><strong>Mini Lab:</strong> Build a Simple Solar Cell ............................ <em>6</em></li>
+                            <li><strong>Field Guide:</strong> Coastal Ecosystems ................................ <em>10</em></li>
+                            <li><strong>Data Story:</strong> Sea Temperature Trends ........................ <em>12</em></li>
+                            <li><strong>Activity:</strong> Food Web Flowchart .................................. <em>14</em></li>
+                        </ol>
+                    </div>
+                    <aside class="sidebar">
+                        <h4>How to Use This Template</h4>
+                        <p>Paste into a Moodle <strong>Page</strong>. You can duplicate <span class="tag">.page</span> blocks for more pages. Replace images, headings, and lists with your content.</p>
+                        <p class="mb-0"><span class="tag">Tip</span> Keep paragraphs short and add <em>figures</em>, <em>tables</em>, or <em>callouts</em> every 2&ndash;3 paragraphs to emulate magazine pacing.</p>
+                    </aside>
+                </div>
+            </div>
+        </section><!-- ===== Feature Spread (2 column + sidebar) ===== -->
+        <section class="page">
+            <div class="page-inner">
+                <div class="header">
+                    <div>
+                        <div class="kicker">Opening Feature</div>
+                        <h2 class="title">The Glow Within</h2>
+                        <p class="sub">How organisms produce light and why it matters for ecosystems.</p>
+                    </div>
+                </div>
+                <div class="rule"><br></div>
+                <div class="grid">
+                    <article class="cols">
+                        <p>Bioluminescence is the production of light by living things. In shallow waters, <strong>dinoflagellates</strong> release a blue flash when disturbed, while deep-sea ecosystems host creatures whose light helps them <em>hunt</em>, <em>hide</em>, and <em>communicate</em>. The chemistry often involves luciferin and the enzyme luciferase.</p>
+                        <p>Scientists map light emissions to understand species behaviour. Carefully controlled observations reveal patterns tied to tides, temperature, and predator-prey cycles. These maps are like city lights at night&mdash;only underwater.</p>
+                        <div class="callout"><strong>Key Idea:</strong> Light in nature is rarely wasted; it shifts energy and information through a food web.</div>
+                        <p>In classrooms, simple labs using <em>glow reactions</em> demonstrate rate, catalysis, and energy transfer. Learners compare brightness under changing variables: concentration, temperature, or pH.</p>
+                    </article>
+                    <aside class="sidebar">
+                        <h4>Quick Facts</h4>
+                        <ul class="mt-2">
+                            <li>90% of deep-sea animals are bioluminescent.</li>
+                            <li>Color depends on habitat: blue/green travels farthest underwater.</li>
+                            <li>Light can attract prey&mdash;or distract predators.</li>
+                        </ul>
+                        <figure class="mt-3"><img alt="specimen" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop" style="width: 100%; border-radius: 12px;">
+                            <figcaption>Specimen under microscope. Replace with your image.</figcaption>
+                        </figure>
+                    </aside>
+                </div>
+            </div>
+        </section><!-- ===== Data/Chart + Table Page ===== -->
+        <section class="page">
+            <div class="page-inner">
+                <div class="header">
+                    <div>
+                        <div class="kicker">Data Story</div>
+                        <h2 class="title">Sea Temperature Trends</h2>
+                        <p class="sub">An example of a donut chart + legend and a comparison table.</p>
+                    </div>
+                </div>
+                <div class="rule"><br></div>
+                <div class="grid">
+                    <div>
+                        <div class="chart"><!-- Simple donut chart (edit stroke-dasharray for values) --> <svg aria-label="Donut Chart">&nbsp;</svg>
+                            <div class="legend">
+                                <div>Surface 0&ndash;50m</div>
+                                <div>Midwater 50&ndash;200m</div>
+                                <div>Deep &gt;200m</div>
+                            </div>
+                        </div>
+                        <p class="mt-3">Edit the <code>stroke-dasharray</code> values to change proportions. This chart style is lightweight and prints cleanly.</p>
+                    </div>
+                    <aside class="sidebar">
+                        <h4>Method</h4>
+                        <p>Monthly rolling averages across 12 monitoring buoys. Outliers clipped at &plusmn;2&sigma;. Replace with your real methodology.</p>
+                    </aside>
+                </div>
+                <table class="mt-4">
+                    <thead>
+                        <tr>
+                            <th>Region</th>
+                            <th>Baseline (&deg;C)</th>
+                            <th>Last Year (&deg;C)</th>
+                            <th>&Delta; Change</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tropics</td>
+                            <td>27.1</td>
+                            <td>28.0</td>
+                            <td>+0.9</td>
+                        </tr>
+                        <tr>
+                            <td>Subtropics</td>
+                            <td>22.4</td>
+                            <td>23.2</td>
+                            <td>+0.8</td>
+                        </tr>
+                        <tr>
+                            <td>Temperate</td>
+                            <td>17.3</td>
+                            <td>18.1</td>
+                            <td>+0.8</td>
+                        </tr>
+                        <tr>
+                            <td>Polar</td>
+                            <td>2.1</td>
+                            <td>2.5</td>
+                            <td>+0.4</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section><!-- ===== Activity / Flowchart Page ===== -->
+        <section class="page">
+            <div class="page-inner">
+                <div class="header">
+                    <div>
+                        <div class="kicker">Activity</div>
+                        <h2 class="title">Food Web Flowchart</h2>
+                        <p class="sub">Editable SVG you can relabel for any topic.</p>
+                    </div>
+                </div>
+                <div class="rule"><br></div>
+                <figure><!-- Simple flow diagram (SVG) --> <svg style="width:100%;background:linear-gradient(180deg,#f7fbfd,#fff);border:1px solid var(--line);border-radius:14px;">&nbsp;<!-- Nodes -->
+                        <g fill="var(--teal)">&nbsp;Producers Primary Consumers Decomposers Secondary Consumers&nbsp;</g> <!-- Arrows -->
+                        <defs>&nbsp;<path d="M0,0 L0,6 L9,3 z" fill="var(--teal)"></path>&nbsp;</defs>
+                        <g fill="none">&nbsp;</g>&nbsp;
+                    </svg>
+                    <figcaption>Click the SVG in HTML mode to edit labels/colors.</figcaption>
+                </figure>
+                <div class="callout mt-4"><strong>Teacher Note:</strong> Duplicate this page for different topics (e.g., water cycle, electricity). Replace node titles, recolor strokes, and adjust arrows.</div>
+            </div>
+        </section><!-- ===== Back Cover ===== -->
+        <section class="page" style="background:linear-gradient(180deg,#f3f7f9,#fff);">
+            <div class="page-inner" style="display:grid;place-items:center;min-height:280px;">
+                <div style="text-align:center;">
+                    <div style="font-weight:900;letter-spacing:.2em;color:var(--muted);opacity:.7;">SCIENCE</div>
+                    <div class="meta">Designed with a clean, print-friendly grid &middot; Replace content freely</div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>
